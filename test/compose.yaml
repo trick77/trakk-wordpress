@@ -21,7 +21,7 @@ x-wordpress: &wordpress
 
 services:
   db:
-    image: mariadb:11.8
+    image: mariadb:13.0
     environment:
       MARIADB_DATABASE: wp
       MARIADB_USER: wp
@@ -59,7 +59,7 @@ services:
       - ./mu.php:/var/www/html/wp-content/mu-plugins/mu.php:ro
 
   nginx:
-    image: nginx:1.30-alpine
+    image: nginx:1.31-alpine
     depends_on: [fpm]
     volumes:
       - ./data/fpm:/var/www/html:ro
