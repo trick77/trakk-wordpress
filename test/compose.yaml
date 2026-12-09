@@ -35,7 +35,7 @@ services:
 
   apache:
     <<: *wordpress
-    image: wordpress:${E2E_WORDPRESS:-7.1-php8.3}-apache
+    image: wordpress:${E2E_WORDPRESS:-7.2-php8.3}-apache
     environment:
       <<: *env
       WORDPRESS_TABLE_PREFIX: ap_
@@ -49,7 +49,7 @@ services:
 
   fpm:
     <<: *wordpress
-    image: wordpress:${E2E_WORDPRESS:-7.1-php8.3}-fpm
+    image: wordpress:${E2E_WORDPRESS:-7.2-php8.3}-fpm
     environment:
       <<: *env
       WORDPRESS_TABLE_PREFIX: fp_
