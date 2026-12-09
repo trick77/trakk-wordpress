@@ -60,7 +60,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wordpress: ["6.5-php8.1", "7.1-php8.3"]
+        wordpress: ["6.5-php8.1", "7.2-php8.3"]
     steps:
       - uses: actions/checkout@v7
       - run: test/e2e.sh
