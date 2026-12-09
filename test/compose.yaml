@@ -35,7 +35,7 @@ services:
 
   apache:
     <<: *wordpress
-    image: wordpress:${E2E_WORDPRESS:-7.2-php8.3}-apache
+    image: wordpress:${E2E_WORDPRESS:-7.2-php8.6}-apache
     environment:
       <<: *env
       WORDPRESS_TABLE_PREFIX: ap_
@@ -49,7 +49,7 @@ services:
 
   fpm:
     <<: *wordpress
-    image: wordpress:${E2E_WORDPRESS:-7.2-php8.3}-fpm
+    image: wordpress:${E2E_WORDPRESS:-7.2-php8.6}-fpm
     environment:
       <<: *env
       WORDPRESS_TABLE_PREFIX: fp_
@@ -99,7 +99,7 @@ services:
 
   cli-apache:
     <<: *wordpress
-    image: wordpress:cli-2.12-php8.3
+    image: wordpress:cli-2.12-php8.6
     profiles: [tools]
     user: "33:33"
     environment:
@@ -112,7 +112,7 @@ services:
 
   cli-fpm:
     <<: *wordpress
-    image: wordpress:cli-2.12-php8.3
+    image: wordpress:cli-2.12-php8.6
     profiles: [tools]
     user: "33:33"
     environment:

@@ -102,7 +102,7 @@ add_filter('pre_http_request', static function ($pre, $args, $url) {
         }
         $requires = $_GET['requires'] ?? '6.5';
         return $down !== '' ? new WP_Error('http_request_failed', 'down') : $answer(
-            '{"version":"99.0.0","requires":"' . $requires . '","requires_php":"8.1","tested":"7.1"}'
+            '{"version":"99.0.0","requires":"' . $requires . '","requires_php":"8.1","tested":"7.2"}'
         );
     }
     return $pre;
