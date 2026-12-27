@@ -254,6 +254,9 @@ $front = fetch("$base/")['body'];
 preg_match('#<script [^>]*trakk\.js[^>]*>#', $front, $m);
 check('the tag', isset($m[0]) && str_contains($m[0], 'src="' . STUB . '/trakk.js"') && str_contains($m[0], ' async')
     && str_contains($m[0], 'data-cfasync="false"'), $m);
+preg_match('#<script [^>]*>\s*window\.trakk=#', $front, $m);
+check('the stub is before the tag', isset($m[0]) && strpos($front, $m[0]) < strpos($front, 'trakk.js')
+    && str_contains($m[0], 'data-cfasync="false"'), $m);
 check('the tag is in head', strpos($front, 'trakk.js') < strpos($front, '</head>'));
 check('no tag on the sign-in page', !str_contains(fetch("$base/wp-login.php")['body'], 'trakk.js'));
 check('no tag in wp-admin', !str_contains(fetch("$base/wp-admin/", ['jar' => $jar])['body'], 'trakk.js'));

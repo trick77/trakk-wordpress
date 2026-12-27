@@ -20,6 +20,9 @@ function enqueue_script(): void
     $args = ['strategy' => 'async','in_footer' => false];
     // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- another server's file, cached as it says
     wp_enqueue_script(SCRIPT_HANDLE, $settings->url . '/trakk.js', [], null, $args);
+    // Custom events a theme sends before the script has loaded: it replays them.
+    $stub = 'window.trakk=window.trakk||{q:[],event:function(){this.q.push(arguments)}};';
+    wp_add_inline_script(SCRIPT_HANDLE, $stub, 'before');
 }
 
 /**
