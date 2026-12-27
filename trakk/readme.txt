@@ -56,8 +56,9 @@ plugin is active GitHub sees your server's address and the plugin's version, not
 
 = Does it slow my site down? =
 
-The script loads deferred. A request is written to a small table once it is done and sent after the answer where PHP
-can do that, otherwise by WP-Cron. If the Trakk server is down, requests are dropped, never held up.
+The script loads asynchronously: no other script waits for it. A request is written to a small table once it is done
+and sent after the answer where PHP can do that, otherwise by WP-Cron. If the Trakk server is down, requests are
+dropped, never held up.
 
 = I use a page cache =
 

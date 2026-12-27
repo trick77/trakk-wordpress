@@ -16,7 +16,8 @@ function enqueue_script(): void
     if ($settings->url === '' || is_customize_preview()) {
         return;
     }
-    $args = ['strategy' => 'defer', 'in_footer' => false];
+    // Not defer: while the Trakk server is down, every deferred script after this one would wait for it.
+    $args = ['strategy' => 'async','in_footer' => false];
     // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- another server's file, cached as it says
     wp_enqueue_script(SCRIPT_HANDLE, $settings->url . '/trakk.js', [], null, $args);
 }
