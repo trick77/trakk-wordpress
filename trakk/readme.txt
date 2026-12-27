@@ -4,7 +4,7 @@ Tags: traffic, monitoring, bots, security, self-hosted
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -65,6 +65,10 @@ dropped, never held up.
 Cached pages do not reach WordPress: people on them come in through the script, bots on them do not.
 
 == Changelog ==
+
+= 0.3.1 =
+* The browser script loads asynchronously: a Trakk server that does not answer no longer holds up the page's other
+  deferred scripts.
 
 = 0.3.0 =
 * No site setting any more: the feed key says which site it is. Update the Trakk server first, an older one refuses
